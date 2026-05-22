@@ -1,36 +1,55 @@
 # cyt skills
 
-Cursor Agent Skills maintained under this directory.
+Cursor Agent Skills for robotics / ML work under `Desktop/cyt`. Maintained as a standalone repo and symlinked into Cursor.
 
 ## Layout
 
 ```
 skills/
-├── README.md                 # This file
-└── configure-github/
-    └── SKILL.md              # Git + GitHub HTTPS setup workflow
+├── README.md
+├── configure-github/              # Git + GitHub HTTPS setup
+├── cyt-agent-guidance-preferences/  # How this user steers agents
+├── extract-session-to-skills/     # Turn a chat into skills + push
+├── find-dataloader-in-ml-repo/    # Locate Dataset/DataLoader in ML codebases
+├── worldmodel-wrist-sft-dataset/  # Wrist trajectory SFT dataloader (WorldModel)
+├── mano-wrist-camera-coords/      # Correct MANO wrist in camera frame
+├── visualize-wrist-on-video/      # Episode wrist overlay videos
+└── visualize-sft-training-io/     # SFT input vs target diagrams
 ```
 
 ## Use in Cursor
 
-Skills are loaded from `~/.cursor/skills/` by default. To use skills from this repo, symlink or copy:
-
 ```bash
 mkdir -p ~/.cursor/skills
-ln -sf /home/pndguys/Desktop/cyt/skills/configure-github ~/.cursor/skills/configure-github
+for d in /home/pndguys/Desktop/cyt/skills/*/; do
+  name=$(basename "$d")
+  [[ "$name" == "README.md" ]] && continue
+  ln -sf "$d" ~/.cursor/skills/"$name"
+done
 ```
 
-After linking, invoke explicitly in chat (e.g. “按 configure-github skill 配置 GitHub”) or rely on description-based discovery if `disable-model-invocation` is not set.
-
-## Adding a skill
-
-1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name`, `description`).
-2. Keep `SKILL.md` under ~500 lines; put long references in sibling files.
-3. Never store secrets (tokens, passwords) in skill files—use placeholders.
-4. Symlink new skill folders into `~/.cursor/skills/`.
+Invoke explicitly (e.g. “按 `mano-wrist-camera-coords` skill 修手腕点”) or rely on description-based discovery.
 
 ## Skills index
 
 | Skill | When to use |
 |-------|-------------|
-| [configure-github](configure-github/SKILL.md) | Set up GitHub remote, PAT auth, local git identity for a repo |
+| [configure-github](configure-github/SKILL.md) | GitHub remote, PAT auth, local git identity |
+| [cyt-agent-guidance-preferences](cyt-agent-guidance-preferences/SKILL.md) | Working with this user: scope, `@data`, viz-first validation |
+| [extract-session-to-skills](extract-session-to-skills/SKILL.md) | Summarize a completed chat into skills and push |
+| [find-dataloader-in-ml-repo](find-dataloader-in-ml-repo/SKILL.md) | Find video/image dataloaders in LLaVA-style repos |
+| [worldmodel-wrist-sft-dataset](worldmodel-wrist-sft-dataset/SKILL.md) | Build/load wrist SFT data under `data/` |
+| [mano-wrist-camera-coords](mano-wrist-camera-coords/SKILL.md) | Wrist 3D from `transl_worldspace` + `extrinsics` |
+| [visualize-wrist-on-video](visualize-wrist-on-video/SKILL.md) | Full-epoch wrist overlay mp4 + mask plots |
+| [visualize-sft-training-io](visualize-sft-training-io/SKILL.md) | Explain one training sample INPUT vs TARGET |
+
+## Adding a skill
+
+1. Create `skills/<skill-name>/SKILL.md` with `name` + `description` frontmatter.
+2. Keep `SKILL.md` under ~500 lines.
+3. **Never** commit secrets.
+4. Symlink into `~/.cursor/skills/` and update this index.
+
+## Repo
+
+GitHub: `https://github.com/chenyt31/cyt-skills` (after push)
